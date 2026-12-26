@@ -3,7 +3,7 @@
 A free VCV Rack 2 module by **NoiZee ToyZ**, part of **[SynTHBloK](https://github.com/NoiZeeToyZ/SynTHBloK)**.
 
 > **To use it, install SynTHBloK.** This repo shows the module's code, pictures and history. The module itself ships
-> in SynTHBloK 2.4.1, the one free plugin with all 31 NoiZee ToyZ modules, so it never shows up twice in your rack.
+> in SynTHBloK 2.4.3, the one free plugin with all 31 NoiZee ToyZ modules, so it never shows up twice in your rack.
 > In VCV Rack: **Library**, search **SynTHBloK**, **Add**. Or download it from the [SynTHBloK releases](https://github.com/NoiZeeToyZ/SynTHBloK/releases).
 
 <img src="images/Loop.png" height="380" alt="MTX-LOOP in VCV Rack">
@@ -29,7 +29,7 @@ These five buttons work on the selected track.
 | **REC** | Starts a recording, and stops it when pressed again. On a track that already has a loop, it records a new one in its place. Press it again before recording starts to cancel. |
 | **PLAY** | Plays or stops the loop, on the beat. While recording, it ends the recording and plays it. |
 | **ONCE** | Plays the loop one time, then stops |
-| **UNDO** | While recording, throws the recording away |
+| **UNDO** | Brings back the loop you last recorded over, and swaps back if pressed again. While recording, it throws the recording away. |
 | **CLEAR** | Empties the track |
 | **ALL 8** | The small button under REC, PLAY or CLEAR does the same on all eight tracks |
 
@@ -108,11 +108,16 @@ Each scene, **U1** to **U8**, keeps its own RAND settings. Click one to select i
 | **IN** 1 to 8 | One per track. A cable with 2 channels records in stereo. |
 | **OUT** 1 to 8 | Each track by itself, after its level and mute. Stereo tracks send 2 channels. |
 | **L**, **R** | All tracks mixed |
-| **REC, PLAY, ONCE, UNDO, CLEAR** | A trigger presses that button for the selected track. With a polyphonic cable, channel 1 controls track 1, channel 2 controls track 2, and so on. |
+| **CLOCK** | 1/16 clock in |
+| **RUN**, **RESET** | Triggers press those buttons |
+| **REC ALL**, **PLAY ALL** | A trigger records, or plays and stops, all eight tracks |
+| **ONCE**, **UNDO**, **CLEAR** | A trigger presses that button for the selected track |
+
+With a polyphonic cable in REC ALL, PLAY ALL, ONCE, UNDO or CLEAR, channel 1 controls track 1, channel 2 controls track 2, and so on.
 
 ## Using a controller
 
-MTX-LOOP works with a Maschine JAM, and other grids can be picked under right-click, **Controller**. Click the port names at the bottom left to choose your MIDI IN and MIDI OUT. The **MIDI** button turns the controller on or off.
+MTX-LOOP works with a Maschine JAM, and other grids can be picked under right-click, **Controller**. Click the **IN** and **OUT** lines on the small screen at the top right to choose your MIDI ports. The **MIDI** button turns the controller on or off.
 
 | Maschine JAM | What it does |
 |---|---|
@@ -137,7 +142,7 @@ MTX-LOOP works with a Maschine JAM, and other grids can be picked under right-cl
 
 ## In this repo
 
-Module: **MTX-LOOP**. Code as in SynTHBloK 2.4.1:
+Module: **MTX-LOOP**. Code as in SynTHBloK 2.4.3:
 
 - [`src/BoldFont.hpp`](src/BoldFont.hpp)
 - [`src/Echo_dsp.hpp`](src/Echo_dsp.hpp)
@@ -152,7 +157,11 @@ Module: **MTX-LOOP**. Code as in SynTHBloK 2.4.1:
 - [`src/KnobTicks.hpp`](src/KnobTicks.hpp)
 - [`src/Matrix8_ui.hpp`](src/Matrix8_ui.hpp)
 - [`src/NztGrayKnob.hpp`](src/NztGrayKnob.hpp)
+- [`src/NztKnobLook.hpp`](src/NztKnobLook.hpp)
+- [`src/NztLook.hpp`](src/NztLook.hpp)
+- [`src/NztSoftKey.hpp`](src/NztSoftKey.hpp)
 - [`src/NztTitleFont.hpp`](src/NztTitleFont.hpp)
+- [`src/NztWordKey.hpp`](src/NztWordKey.hpp)
 - [`src/OledUi.hpp`](src/OledUi.hpp)
 - [`src/PolishTheme.hpp`](src/PolishTheme.hpp)
 - [`src/SharedSlot.hpp`](src/SharedSlot.hpp)
